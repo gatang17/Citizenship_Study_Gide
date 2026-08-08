@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Guía de Estudio — Examen de Ciudadanía de EE. UU.</title>
+<meta name="description" content="Estudia las 100 preguntas de cívica del examen de naturalización de EE. UU. Selecciona tu estado, responde y recibe explicaciones en español." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇺🇸</text></svg>" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-emoji" aria-hidden="true">🇺🇸</span>
+      <div class="brand-text">
+        <strong>Guía de Ciudadanía USA</strong>
+        <span>Examen de cívica — 100 preguntas oficiales</span>
+      </div>
+    </div>
+    <button id="menuToggle" class="icon-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<nav id="mainNav" class="main-nav" aria-label="Modos de estudio">
+  <button class="nav-btn active" data-view="home">🏠 Inicio</button>
+  <button class="nav-btn" data-view="study">📖 Estudio</button>
+  <button class="nav-btn" data-view="quiz">📝 Quiz rápido</button>
+  <button class="nav-btn" data-view="exam">🎓 Simulacro real</button>
+  <button class="nav-btn" data-view="category">🗂️ Por categoría</button>
+  <button class="nav-btn" data-view="review">🔁 Repasar errores</button>
+  <button class="nav-btn" data-view="progress">📊 Progreso</button>
+  <button class="nav-btn" data-view="settings">⚙️ Mi estado</button>
+</nav>
+
+<main id="app" class="app">
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="card hero">
+      <h1>Prepárate para tu examen de ciudadanía 🎉</h1>
+      <p>Esta guía cubre las <strong>100 preguntas oficiales de cívica</strong> de USCIS. Las preguntas están en <strong>inglés</strong> (el idioma real del examen), y cuando respondas, la <strong>explicación aparece en español</strong> — te decimos si acertaste o no, cuál es la respuesta correcta, y por qué.</p>
+      <div id="stateBanner" class="state-banner"></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-view="quiz">Empezar quiz rápido</button>
+        <button class="btn btn-secondary" data-view="exam">Simular el examen real</button>
+      </div>
+    </div>
+
+    <div class="card notice">
+      <h3>⚠️ Aviso importante sobre el formato 2025–2026</h3>
+      <p>Desde el <strong>20 de octubre de 2025</strong>, USCIS usa un formato actualizado: se seleccionan <strong>20 preguntas</strong> de un banco ampliado y necesitas responder <strong>12 correctamente (60%)</strong> para aprobar (antes eran 10 preguntas y 6 correctas). Si tienes 65 años o más y llevas 20+ años como residente permanente, puede aplicarte una versión simplificada del examen.</p>
+      <p>Esta app se construyó sobre las <strong>100 preguntas cívicas clásicas y estables de USCIS</strong>, que siguen siendo la base del contenido evaluado. No pudimos verificar palabra por palabra el listado ampliado más reciente directamente desde uscis.gov al construir esta app. <strong>Antes de tu cita, confirma el conteo exacto y cualquier pregunta adicional en la fuente oficial:</strong> <a href="https://www.uscis.gov/citizenship" target="_blank" rel="noopener">uscis.gov/citizenship</a>.</p>
+    </div>
+
+    <div class="card grid-cards">
+      <button class="mini-card" data-view="study">
+        <span class="mini-emoji">📖</span>
+        <strong>Modo Estudio</strong>
+        <span>Repasa cada pregunta y respuesta sin presión, organizadas por tema.</span>
+      </button>
+      <button class="mini-card" data-view="quiz">
+        <span class="mini-emoji">📝</span>
+        <strong>Quiz Rápido</strong>
+        <span>Preguntas de opción múltiple con corrección inmediata y explicación.</span>
+      </button>
+      <button class="mini-card" data-view="exam">
+        <span class="mini-emoji">🎓</span>
+        <strong>Simulacro Real</strong>
+        <span>Imita las reglas oficiales: 20 preguntas, se detiene al llegar a 12 correctas o 9 incorrectas.</span>
+      </button>
+      <button class="mini-card" data-view="category">
+        <span class="mini-emoji">🗂️</span>
+        <strong>Por Categoría</strong>
+        <span>Gobierno, Historia o Cívica integrada — enfócate en lo que más te cuesta.</span>
+      </button>
+      <button class="mini-card" data-view="review">
+        <span class="mini-emoji">🔁</span>
+        <strong>Repasar Errores</strong>
+        <span>La app recuerda qué preguntas fallaste para que las practiques de nuevo.</span>
+      </button>
+      <button class="mini-card" data-view="settings">
+        <span class="mini-emoji">⚙️</span>
+        <strong>Mi Estado</strong>
+        <span>Elige tu estado para ver el Gobernador, Senadores y capital correctos.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="view-study" class="view">
+    <div class="card">
+      <h2>📖 Modo Estudio</h2>
+      <p class="muted">Toca una pregunta para ver la respuesta y la explicación en español. Sin puntuación — es solo para repasar.</p>
+      <div class="filter-row">
+        <select id="studySectionFilter">
+          <option value="all">Todas las categorías</option>
+          <option value="gov">Gobierno Americano</option>
+          <option value="history">Historia Americana</option>
+          <option value="civics">Cívica Integrada</option>
+        </select>
+      </div>
+    </div>
+    <div id="studyList" class="study-list"></div>
+  </section>
+
+  <!-- QUIZ (multiple choice, configurable length) -->
+  <section id="view-quiz" class="view">
+    <div id="quizSetup" class="card">
+      <h2>📝 Quiz Rápido</h2>
+      <p class="muted">Preguntas de opción múltiple al azar. Elige cuántas quieres practicar.</p>
+      <div class="choice-row" id="quizLenChoices">
+        <button class="chip" data-len="10">10 preguntas</button>
+        <button class="chip" data-len="20">20 preguntas</button>
+        <button class="chip active" data-len="40">40 preguntas</button>
+        <button class="chip" data-len="100">Las 100</button>
+      </div>
+      <button class="btn btn-primary" id="startQuizBtn">Comenzar</button>
+    </div>
+    <div id="quizPlay" class="quiz-play hidden"></div>
+  </section>
+
+  <!-- EXAM SIMULATION -->
+  <section id="view-exam" class="view">
+    <div id="examSetup" class="card">
+      <h2>🎓 Simulacro del Examen Real</h2>
+      <p class="muted">Reproduce las reglas oficiales de USCIS lo más fielmente posible.</p>
+      <div class="choice-row" id="examModeChoices">
+        <button class="chip active" data-mode="2025">Formato 2025–2026<br><small>20 preguntas · aprueba con 12 · reprueba con 9 erróneas</small></button>
+        <button class="chip" data-mode="2008">Formato clásico (65/20)<br><small>10 preguntas · aprueba con 6 · reprueba con 5 erróneas</small></button>
+      </div>
+      <button class="btn btn-primary" id="startExamBtn">Comenzar simulacro</button>
+    </div>
+    <div id="examPlay" class="quiz-play hidden"></div>
+  </section>
+
+  <!-- CATEGORY -->
+  <section id="view-category" class="view">
+    <div class="card">
+      <h2>🗂️ Practicar por Categoría</h2>
+      <p class="muted">Elige un tema para practicar solo esas preguntas.</p>
+      <div id="categoryList" class="category-list"></div>
+    </div>
+    <div id="categoryPlay" class="quiz-play hidden"></div>
+  </section>
+
+  <!-- REVIEW MISTAKES -->
+  <section id="view-review" class="view">
+    <div class="card">
+      <h2>🔁 Repasar mis Errores</h2>
+      <p class="muted" id="reviewIntro">Aquí aparecen las preguntas que has fallado en modo Quiz, Simulacro o por Categoría.</p>
+      <button class="btn btn-primary" id="startReviewBtn">Practicar mis errores</button>
+      <button class="btn btn-ghost" id="clearReviewBtn">Vaciar lista de errores</button>
+    </div>
+    <div id="reviewPlay" class="quiz-play hidden"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="view-progress" class="view">
+    <div class="card">
+      <h2>📊 Tu Progreso</h2>
+      <div id="progressStats" class="stats-grid"></div>
+    </div>
+    <div class="card">
+      <h3>Precisión por categoría</h3>
+      <div id="progressByCategory"></div>
+    </div>
+    <div class="card">
+      <h3>Historial de sesiones</h3>
+      <div id="progressHistory"></div>
+      <button class="btn btn-ghost" id="resetProgressBtn">Borrar todo mi progreso</button>
+    </div>
+  </section>
+
+  <!-- SETTINGS / STATE -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <h2>⚙️ Mi Estado de Residencia</h2>
+      <p class="muted">Algunas preguntas del examen dependen de dónde vives (tu Gobernador, tus Senadores y la capital de tu estado). Elige tu estado para que la app te dé las respuestas correctas y actualizadas.</p>
+      <label for="stateSelect">Estado / territorio:</label>
+      <select id="stateSelect"></select>
+      <div id="stateDetail" class="state-detail"></div>
+      <p class="fineprint" id="dataDate"></p>
+    </div>
+    <div class="card">
+      <h3>🇺🇸 Idioma</h3>
+      <p class="muted">Las preguntas y respuestas del examen real están en inglés. Esta app mantiene las preguntas en inglés a propósito (para que practiques igual que en la entrevista), y muestra las explicaciones en español para que entiendas <em>por qué</em> son correctas o incorrectas.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>Hecho para estudiar — no es un producto oficial de USCIS ni del gobierno de EE. UU. Verifica siempre la información más reciente en <a href="https://www.uscis.gov/citizenship" target="_blank" rel="noopener">uscis.gov/citizenship</a>.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/states.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
